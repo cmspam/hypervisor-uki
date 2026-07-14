@@ -64,6 +64,21 @@ Settings (environment): `SUITE` (Ubuntu codename, default `noble`), `MIRROR`,
 `ARCH`, `OUT`, `INCUS_REF` / `PROXMOX_REF` (git ref of the installer scripts to
 bundle).
 
+## Status
+
+The build and the resulting ISO were verified on a UEFI VM:
+
+- The ISO builds (Ubuntu 24.04 base, live kernel 6.8), boots through GRUB into the
+  live system, autologs in, and shows the installer menu.
+- NetworkManager brings the interface up over DHCP.
+- ZFS works in the live session (`zpool version` reports OpenZFS 2.2).
+- The boot chain is genuinely signed: `BOOTX64.EFI` by *Microsoft Corporation UEFI
+  CA 2011*, and `grubx64.efi` and the kernel by *Canonical Ltd. Secure Boot
+  Signing* - the same chain Ubuntu's own images use, so it boots under enforced
+  Secure Boot on hardware whose `db` carries the Microsoft CA (i.e. essentially
+  all of it). A VM whose firmware is in Setup Mode does not enforce Secure Boot,
+  so enforcement is confirmed by the signatures rather than on such a VM.
+
 ## License
 
 MIT

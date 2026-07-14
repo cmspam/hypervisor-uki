@@ -27,6 +27,9 @@ run_installer(){ # run_installer NAME DIR
   fi
 }
 
+# give NetworkManager a moment to bring the network up so the first menu shows it
+command -v nm-online >/dev/null 2>&1 && nm-online -q -t 20 >/dev/null 2>&1 || true
+
 while :; do
   choice=$(whiptail --title "hypervisor-uki installer" \
     --menu "$(net_summary)\n\nInstall a hypervisor with a signed UKI boot chain (systemd-boot + dracut),\nZFS root, and optional LUKS/TPM2 and Secure Boot.\n\nChoose an action:" 20 74 8 \
